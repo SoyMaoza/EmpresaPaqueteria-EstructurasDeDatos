@@ -1,7 +1,5 @@
 package paqueteria.vista;
 
-import java.awt.*;
-import javax.swing.*;
 import paqueteria.estructuras.ListaSimple;
 import paqueteria.estructuras.Nodo;
 import paqueteria.logica.DatosEjemplo;
@@ -9,74 +7,401 @@ import paqueteria.logica.Sistema;
 import paqueteria.modelo.GuiaEnvio;
 import paqueteria.modelo.MovimientoPaqueteria;
 
-/** Modulo 5: Movimientos logisticos, pila de desercion (10) y grafo de transferencias/reenvios. */
+/**
+ * Modulo 5: Movimientos logisticos, pila de desercion (10) y grafo de transferencias/reenvios.
+ * Interfaz disenada con NetBeans GUI Builder (PanelMovimientos.form).
+ */
 public class PanelMovimientos extends PanelBase {
-    private final JComboBox<String> cmbTipo = new JComboBox<>(new String[]{
-        "Recepcion/Documentacion", "Consulta de rastreo", "Entrega/Cobro", "Transferencia/Reenvio"});
-    private final JComboBox<String> cmbOrigen = new JComboBox<>();
-    private final JComboBox<String> cmbDestino = new JComboBox<>();
-    private final JTextField txtFecha, txtMonto, txtId;
-    private final JTextArea visorPila = new JTextArea();
-    private final JTextArea visorRecorrido = new JTextArea(3, 40);
-    private final PanelGrafo panelGrafo = new PanelGrafo();
 
     public PanelMovimientos(Sistema s) {
-        super(s, "Modulo 5 - Movimientos Logisticos, Pila de Desercion y Grafo de Transferencias/Reenvios");
-        agregarFila("Tipo de movimiento:", cmbTipo);
-        txtFecha = campo("Fecha y hora:");
-        txtFecha.setText(java.time.LocalDateTime.now().toString().substring(0, 16).replace('T', ' '));
-        txtMonto = campo("Monto ($):");
-        agregarFila("Guia origen:", cmbOrigen);
-        agregarFila("Guia destino:", cmbDestino);
-        txtId = campo("ID movimiento (buscar/eliminar):");
-        cmbTipo.addActionListener(e -> cmbDestino.setEnabled(cmbTipo.getSelectedIndex() == 3));
-        cmbDestino.setEnabled(false);
-
-        botonEjemplo(this::cargarEjemplo);
-        boton("Registrar movimiento", this::registrar);
-        boton("Buscar por ID", this::buscar);
-        boton("Filtrar por guia origen", this::filtrar);
-        boton("Eliminar por ID", () -> resultado(sistema.eliminarMovimiento((int) num(txtId)), "Movimiento eliminado de la lista."));
-        boton("Navegar siguiente >", () -> {
-            MovimientoPaqueteria m = sistema.movimientos.navegarSiguiente();
-            if (m == null) { resultado("La lista esta vacia.", ""); return; }
-            refrescar(); info("Nodo actual: " + m);
-        });
-        boton("Recorrer ciclo", () -> { refrescar(); info("Recorrido completo: " + sistema.movimientos.getTamanio() + " movimientos."); });
-        JButton pop = boton("Revertir ultimo (pop)", () -> resultado(sistema.revertirUltimo(), "Ultimo movimiento revertido: saldos, lista y grafo actualizados."));
-        pop.setBackground(new Color(255, 200, 200));
-        boton("Peek pila", () -> {
-            MovimientoPaqueteria m = sistema.pilaDesercion.peek();
-            info(m == null ? "La pila esta vacia." : "Tope de la pila: " + m);
-        });
-        boton("¿Pila vacia?", () -> info(sistema.pilaDesercion.estaVacia() ? "La pila esta vacia." : "La pila tiene " + sistema.pilaDesercion.getTamanio() + " movimientos."));
-        boton("Grafo: BFS", () -> recorrido(true));
-        boton("Grafo: DFS", () -> recorrido(false));
-
-        visor.setBorder(BorderFactory.createTitledBorder("Lista circular de movimientos ordenada por fecha"));
-        visorPila.setEditable(false);
+        sistema = s;
+        initComponents();
+        sinAutoScroll(visor);
         sinAutoScroll(visorPila);
         sinAutoScroll(visorRecorrido);
-        visorPila.setFont(FUENTE_VISOR);
-        visorPila.setBorder(BorderFactory.createTitledBorder("Pila de desercion (max. 10)"));
-        JSplitPane arriba = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, new JScrollPane(visor), new JScrollPane(visorPila));
-        arriba.setResizeWeight(0.55);
-
-        JPanel abajo = new JPanel(new BorderLayout());
-        panelGrafo.setBorder(BorderFactory.createTitledBorder("Grafo dirigido y ponderado de transferencias / reenvios (Guia origen -> Guia destino)"));
-        abajo.add(panelGrafo, BorderLayout.CENTER);
-        visorRecorrido.setEditable(false);
-        visorRecorrido.setLineWrap(true);
-        visorRecorrido.setFont(FUENTE_VISOR);
-        abajo.add(new JScrollPane(visorRecorrido), BorderLayout.SOUTH);
-
-        JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, arriba, abajo);
-        split.setResizeWeight(0.45);
-        add(split, BorderLayout.CENTER);
+        txtFecha.setText(java.time.LocalDateTime.now().toString().substring(0, 16).replace('T', ' '));
+        cmbDestino.setEnabled(false);
         refrescar();
     }
 
-    private long guia(JComboBox<String> c) {
+    @Override
+    protected javax.swing.JLabel lblEstado() { return estado; }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        java.awt.GridBagConstraints gridBagConstraints;
+
+        lblTitulo = new javax.swing.JLabel();
+        scrIzquierda = new javax.swing.JScrollPane();
+        panIzquierda = new javax.swing.JPanel();
+        panDatos = new javax.swing.JPanel();
+        lblTipo = new javax.swing.JLabel();
+        cmbTipo = new javax.swing.JComboBox<>();
+        lblFecha = new javax.swing.JLabel();
+        txtFecha = new javax.swing.JTextField();
+        lblMonto = new javax.swing.JLabel();
+        txtMonto = new javax.swing.JTextField();
+        lblOrigen = new javax.swing.JLabel();
+        cmbOrigen = new javax.swing.JComboBox<>();
+        lblDestino = new javax.swing.JLabel();
+        cmbDestino = new javax.swing.JComboBox<>();
+        lblId = new javax.swing.JLabel();
+        txtId = new javax.swing.JTextField();
+        panOperaciones = new javax.swing.JPanel();
+        btnEjemplo = new javax.swing.JButton();
+        btnRegistrar = new javax.swing.JButton();
+        btnBuscar = new javax.swing.JButton();
+        btnFiltrar = new javax.swing.JButton();
+        btnEliminar = new javax.swing.JButton();
+        btnNavegar = new javax.swing.JButton();
+        btnRecorrer = new javax.swing.JButton();
+        btnRevertir = new javax.swing.JButton();
+        btnPeek = new javax.swing.JButton();
+        btnPilaVacia = new javax.swing.JButton();
+        btnBfs = new javax.swing.JButton();
+        btnDfs = new javax.swing.JButton();
+        splitCentro = new javax.swing.JSplitPane();
+        splitArriba = new javax.swing.JSplitPane();
+        scrVisor = new javax.swing.JScrollPane();
+        visor = new javax.swing.JTextArea();
+        scrPila = new javax.swing.JScrollPane();
+        visorPila = new javax.swing.JTextArea();
+        panAbajo = new javax.swing.JPanel();
+        panelGrafo = new paqueteria.vista.PanelGrafo();
+        scrRecorrido = new javax.swing.JScrollPane();
+        visorRecorrido = new javax.swing.JTextArea();
+        estado = new javax.swing.JLabel();
+
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        setPreferredSize(new java.awt.Dimension(1380, 760));
+        setLayout(new java.awt.BorderLayout(10, 10));
+        lblTitulo.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
+        lblTitulo.setForeground(new java.awt.Color(25, 70, 140));
+        lblTitulo.setText("Modulo 5 - Movimientos Logisticos, Pila de Desercion y Grafo de Transferencias/Reenvios");
+
+        add(lblTitulo, java.awt.BorderLayout.NORTH);
+        scrIzquierda.setHorizontalScrollBarPolicy(31);
+        panIzquierda.setPreferredSize(new java.awt.Dimension(430, 600));
+        panIzquierda.setLayout(new java.awt.BorderLayout(6, 6));
+        panDatos.setBorder(javax.swing.BorderFactory.createTitledBorder("Datos"));
+        panDatos.setLayout(new java.awt.GridBagLayout());
+        lblTipo.setText("Tipo de movimiento:");
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.insets = new java.awt.Insets(3, 4, 3, 4);
+        panDatos.add(lblTipo, gridBagConstraints);
+        cmbTipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Recepcion/Documentacion", "Consulta de rastreo", "Entrega/Cobro", "Transferencia/Reenvio" }));
+        cmbTipo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbTipoActionPerformed(evt);
+            }
+        });
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(3, 4, 3, 4);
+        panDatos.add(cmbTipo, gridBagConstraints);
+        lblFecha.setText("Fecha y hora:");
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.insets = new java.awt.Insets(3, 4, 3, 4);
+        panDatos.add(lblFecha, gridBagConstraints);
+        txtFecha.setColumns(18);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(3, 4, 3, 4);
+        panDatos.add(txtFecha, gridBagConstraints);
+        lblMonto.setText("Monto ($):");
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.insets = new java.awt.Insets(3, 4, 3, 4);
+        panDatos.add(lblMonto, gridBagConstraints);
+        txtMonto.setColumns(18);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(3, 4, 3, 4);
+        panDatos.add(txtMonto, gridBagConstraints);
+        lblOrigen.setText("Guia origen:");
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.insets = new java.awt.Insets(3, 4, 3, 4);
+        panDatos.add(lblOrigen, gridBagConstraints);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(3, 4, 3, 4);
+        panDatos.add(cmbOrigen, gridBagConstraints);
+        lblDestino.setText("Guia destino:");
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.insets = new java.awt.Insets(3, 4, 3, 4);
+        panDatos.add(lblDestino, gridBagConstraints);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(3, 4, 3, 4);
+        panDatos.add(cmbDestino, gridBagConstraints);
+        lblId.setText("ID movimiento (buscar/eliminar):");
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.insets = new java.awt.Insets(3, 4, 3, 4);
+        panDatos.add(lblId, gridBagConstraints);
+        txtId.setColumns(18);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.fill = 2;
+        gridBagConstraints.anchor = 17;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(3, 4, 3, 4);
+        panDatos.add(txtId, gridBagConstraints);
+
+        panIzquierda.add(panDatos, java.awt.BorderLayout.NORTH);
+        panOperaciones.setBorder(javax.swing.BorderFactory.createTitledBorder("Operaciones"));
+        panOperaciones.setLayout(new java.awt.GridLayout(0, 2, 6, 6));
+        btnEjemplo.setText("Siguiente ejemplo >>");
+        btnEjemplo.setBackground(new java.awt.Color(255, 236, 179));
+        btnEjemplo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEjemploActionPerformed(evt);
+            }
+        });
+
+        panOperaciones.add(btnEjemplo);
+        btnRegistrar.setText("Registrar movimiento");
+        btnRegistrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRegistrarActionPerformed(evt);
+            }
+        });
+
+        panOperaciones.add(btnRegistrar);
+        btnBuscar.setText("Buscar por ID");
+        btnBuscar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBuscarActionPerformed(evt);
+            }
+        });
+
+        panOperaciones.add(btnBuscar);
+        btnFiltrar.setText("Filtrar por guia origen");
+        btnFiltrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnFiltrarActionPerformed(evt);
+            }
+        });
+
+        panOperaciones.add(btnFiltrar);
+        btnEliminar.setText("Eliminar por ID");
+        btnEliminar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEliminarActionPerformed(evt);
+            }
+        });
+
+        panOperaciones.add(btnEliminar);
+        btnNavegar.setText("Navegar siguiente >");
+        btnNavegar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnNavegarActionPerformed(evt);
+            }
+        });
+
+        panOperaciones.add(btnNavegar);
+        btnRecorrer.setText("Recorrer ciclo");
+        btnRecorrer.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRecorrerActionPerformed(evt);
+            }
+        });
+
+        panOperaciones.add(btnRecorrer);
+        btnRevertir.setText("Revertir ultimo (pop)");
+        btnRevertir.setBackground(new java.awt.Color(255, 200, 200));
+        btnRevertir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRevertirActionPerformed(evt);
+            }
+        });
+
+        panOperaciones.add(btnRevertir);
+        btnPeek.setText("Peek pila");
+        btnPeek.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPeekActionPerformed(evt);
+            }
+        });
+
+        panOperaciones.add(btnPeek);
+        btnPilaVacia.setText("¿Pila vacia?");
+        btnPilaVacia.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPilaVaciaActionPerformed(evt);
+            }
+        });
+
+        panOperaciones.add(btnPilaVacia);
+        btnBfs.setText("Grafo: BFS");
+        btnBfs.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBfsActionPerformed(evt);
+            }
+        });
+
+        panOperaciones.add(btnBfs);
+        btnDfs.setText("Grafo: DFS");
+        btnDfs.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDfsActionPerformed(evt);
+            }
+        });
+
+        panOperaciones.add(btnDfs);
+
+        panIzquierda.add(panOperaciones, java.awt.BorderLayout.CENTER);
+
+        scrIzquierda.setViewportView(panIzquierda);
+
+        add(scrIzquierda, java.awt.BorderLayout.WEST);
+        splitCentro.setOrientation(0);
+        splitCentro.setResizeWeight(0.45);
+        splitArriba.setResizeWeight(0.55);
+        scrVisor.setBorder(javax.swing.BorderFactory.createTitledBorder("Lista circular de movimientos ordenada por fecha"));
+        visor.setEditable(false);
+        visor.setFont(new java.awt.Font("Monospaced", 0, 13)); // NOI18N
+
+        scrVisor.setViewportView(visor);
+
+        splitArriba.setLeftComponent(scrVisor);
+        scrPila.setBorder(javax.swing.BorderFactory.createTitledBorder("Pila de desercion (max. 10)"));
+        visorPila.setEditable(false);
+        visorPila.setFont(new java.awt.Font("Monospaced", 0, 13)); // NOI18N
+
+        scrPila.setViewportView(visorPila);
+
+        splitArriba.setRightComponent(scrPila);
+
+        splitCentro.setTopComponent(splitArriba);
+        panAbajo.setLayout(new java.awt.BorderLayout(0, 0));
+        panelGrafo.setBorder(javax.swing.BorderFactory.createTitledBorder("Grafo dirigido y ponderado de transferencias / reenvios (Guia origen -> Guia destino)"));
+
+        panAbajo.add(panelGrafo, java.awt.BorderLayout.CENTER);
+        visorRecorrido.setEditable(false);
+        visorRecorrido.setFont(new java.awt.Font("Monospaced", 0, 13)); // NOI18N
+        visorRecorrido.setRows(3);
+        visorRecorrido.setLineWrap(true);
+
+        scrRecorrido.setViewportView(visorRecorrido);
+
+        panAbajo.add(scrRecorrido, java.awt.BorderLayout.SOUTH);
+
+        splitCentro.setBottomComponent(panAbajo);
+
+        add(splitCentro, java.awt.BorderLayout.CENTER);
+        estado.setFont(new java.awt.Font("SansSerif", 1, 13)); // NOI18N
+        estado.setText(" ");
+        estado.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 4, 4, 4));
+
+        add(estado, java.awt.BorderLayout.SOUTH);
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void btnEjemploActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEjemploActionPerformed
+        cargarEjemplo();
+    }//GEN-LAST:event_btnEjemploActionPerformed
+    private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
+        registrar();
+    }//GEN-LAST:event_btnRegistrarActionPerformed
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+        buscar();
+    }//GEN-LAST:event_btnBuscarActionPerformed
+    private void btnFiltrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFiltrarActionPerformed
+        filtrar();
+    }//GEN-LAST:event_btnFiltrarActionPerformed
+    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
+        resultado(sistema.eliminarMovimiento((int) num(txtId)), "Movimiento eliminado de la lista.");
+    }//GEN-LAST:event_btnEliminarActionPerformed
+    private void btnNavegarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNavegarActionPerformed
+        MovimientoPaqueteria m = sistema.movimientos.navegarSiguiente();
+        if (m == null) { resultado("La lista esta vacia.", ""); return; }
+        refrescar();
+        info("Nodo actual: " + m);
+    }//GEN-LAST:event_btnNavegarActionPerformed
+    private void btnRecorrerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRecorrerActionPerformed
+        refrescar();
+        info("Recorrido completo: " + sistema.movimientos.getTamanio() + " movimientos.");
+    }//GEN-LAST:event_btnRecorrerActionPerformed
+    private void btnRevertirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRevertirActionPerformed
+        resultado(sistema.revertirUltimo(), "Ultimo movimiento revertido: saldos, lista y grafo actualizados.");
+    }//GEN-LAST:event_btnRevertirActionPerformed
+    private void btnPeekActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPeekActionPerformed
+        MovimientoPaqueteria m = sistema.pilaDesercion.peek();
+        info(m == null ? "La pila esta vacia." : "Tope de la pila: " + m);
+    }//GEN-LAST:event_btnPeekActionPerformed
+    private void btnPilaVaciaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPilaVaciaActionPerformed
+        info(sistema.pilaDesercion.estaVacia() ? "La pila esta vacia." : "La pila tiene " + sistema.pilaDesercion.getTamanio() + " movimientos.");
+    }//GEN-LAST:event_btnPilaVaciaActionPerformed
+    private void btnBfsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBfsActionPerformed
+        recorrido(true);
+    }//GEN-LAST:event_btnBfsActionPerformed
+    private void btnDfsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDfsActionPerformed
+        recorrido(false);
+    }//GEN-LAST:event_btnDfsActionPerformed
+    private void cmbTipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbTipoActionPerformed
+        cmbDestino.setEnabled(cmbTipo.getSelectedIndex() == 3);
+    }//GEN-LAST:event_cmbTipoActionPerformed
+
+    // ------------------------------------------------------------------
+    // Logica del modulo
+    // ------------------------------------------------------------------
+    private long guia(javax.swing.JComboBox<String> c) {
         Object o = c.getSelectedItem();
         if (o == null) return -1;
         return Long.parseLong(o.toString().substring(0, 10));
@@ -143,4 +468,47 @@ public class PanelMovimientos extends PanelBase {
         visorPila.setText("Elementos: " + sistema.pilaDesercion.getTamanio() + " / " + sistema.pilaDesercion.getMaximo() + "\n\n" + sistema.pilaDesercion.mostrar());
         panelGrafo.setGrafo(sistema.grafo);
     }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBfs;
+    private javax.swing.JButton btnBuscar;
+    private javax.swing.JButton btnDfs;
+    private javax.swing.JButton btnEjemplo;
+    private javax.swing.JButton btnEliminar;
+    private javax.swing.JButton btnFiltrar;
+    private javax.swing.JButton btnNavegar;
+    private javax.swing.JButton btnPeek;
+    private javax.swing.JButton btnPilaVacia;
+    private javax.swing.JButton btnRecorrer;
+    private javax.swing.JButton btnRegistrar;
+    private javax.swing.JButton btnRevertir;
+    private javax.swing.JComboBox<String> cmbDestino;
+    private javax.swing.JComboBox<String> cmbOrigen;
+    private javax.swing.JComboBox<String> cmbTipo;
+    private javax.swing.JLabel estado;
+    private javax.swing.JLabel lblDestino;
+    private javax.swing.JLabel lblFecha;
+    private javax.swing.JLabel lblId;
+    private javax.swing.JLabel lblMonto;
+    private javax.swing.JLabel lblOrigen;
+    private javax.swing.JLabel lblTipo;
+    private javax.swing.JLabel lblTitulo;
+    private javax.swing.JPanel panAbajo;
+    private javax.swing.JPanel panDatos;
+    private paqueteria.vista.PanelGrafo panelGrafo;
+    private javax.swing.JPanel panIzquierda;
+    private javax.swing.JPanel panOperaciones;
+    private javax.swing.JScrollPane scrIzquierda;
+    private javax.swing.JScrollPane scrPila;
+    private javax.swing.JScrollPane scrRecorrido;
+    private javax.swing.JScrollPane scrVisor;
+    private javax.swing.JSplitPane splitArriba;
+    private javax.swing.JSplitPane splitCentro;
+    private javax.swing.JTextField txtFecha;
+    private javax.swing.JTextField txtId;
+    private javax.swing.JTextField txtMonto;
+    private javax.swing.JTextArea visor;
+    private javax.swing.JTextArea visorPila;
+    private javax.swing.JTextArea visorRecorrido;
+    // End of variables declaration//GEN-END:variables
 }

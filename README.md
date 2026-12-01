@@ -34,7 +34,7 @@ Sistema en **Java Swing (NetBeans)** donde todas las estructuras de datos se con
 5. **Movimientos logísticos** – lista ordenada por fecha, pila de deserción (pop revierte saldos), grafo dibujado con BFS/DFS.
 
 ## Interfaz (NetBeans GUI Builder)
-La ventana principal `vista/VentanaPrincipal` está hecha con el diseñador de NetBeans (`VentanaPrincipal.form`); cada pestaña contiene el panel de un módulo. Los nombres de los integrantes se muestran en la interfaz y se imprimen en consola al abrir y al cerrar.
+Toda la interfaz está hecha con el diseñador de NetBeans (archivos `.form` en `paqueteria/vista`): `VentanaPrincipal.form` (pestañas) y un formulario por módulo: `PanelEmpleados`, `PanelClientes`, `PanelGuias`, `PanelMostrador` y `PanelMovimientos`. El árbol (`PanelArbol`) y el grafo (`PanelGrafo`) son componentes propios con dibujo vectorial que se colocan dentro de los formularios. Los nombres de los integrantes se muestran en la interfaz y se imprimen en consola al abrir y al cerrar.
 
 ## Persistencia (java.io)
 Al cerrar se guardan `empleados_paqueteria.txt`, `clientes_paqueteria.txt`, `guias_envio.txt` y `movimientos_paqueteria.txt` en la carpeta `datos/`, y se leen al abrir.
