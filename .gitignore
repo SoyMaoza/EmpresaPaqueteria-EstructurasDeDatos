@@ -1,0 +1,4 @@
+target/
+datos/
+*.class
+src/main/java/paqueteria/demo/
