@@ -43,6 +43,12 @@ public abstract class GuiaEnvio implements Comparable<GuiaEnvio> {
                 + " | saldo $" + String.format("%.2f", saldoFlete) + " | " + detalleExtra();
     }
 
+    @Override
+    public boolean equals(Object o) { return o instanceof GuiaEnvio && ((GuiaEnvio) o).numeroGuia10Digitos == numeroGuia10Digitos; }
+
+    @Override
+    public int hashCode() { return Long.hashCode(numeroGuia10Digitos); }
+
     protected String lineaBase() {
         return numeroGuia10Digitos + "|" + remitenteCurp + "|" + empleadoRfc + "|" + destinatario + "|" + origen + "|"
                 + destino + "|" + pesoKg + "|" + saldoFlete + "|" + estado;

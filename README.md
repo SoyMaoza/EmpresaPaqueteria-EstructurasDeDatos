@@ -2,6 +2,9 @@
 
 Sistema en **Java Swing (NetBeans)** donde todas las estructuras de datos se construyen desde cero con **nodos dinámicos propios y genéricos** (`<T>`), sin `java.util.*` ni base de datos.
 
+## Integrantes
+- Mario Osuna
+
 ## Cómo ejecutarlo
 1. Abrir la carpeta en NetBeans (*File → Open Project*), es un proyecto Maven.
 2. Dar **Run Project** (clase principal: `paqueteria.Main`).
@@ -29,6 +32,9 @@ Sistema en **Java Swing (NetBeans)** donde todas las estructuras de datos se con
 3. **Guías de envío** – número de 10 dígitos automático, polimorfismo Estándar/Express, enlace obligatorio cliente (CURP) y empleado (RFC), árbol BST dibujado.
 4. **Mostrador** – fila de prioridad, peek, contar, turnos duplicados bloqueados, underflow.
 5. **Movimientos logísticos** – lista ordenada por fecha, pila de deserción (pop revierte saldos), grafo dibujado con BFS/DFS.
+
+## Interfaz (NetBeans GUI Builder)
+La ventana principal `vista/VentanaPrincipal` está hecha con el diseñador de NetBeans (`VentanaPrincipal.form`); cada pestaña contiene el panel de un módulo. Los nombres de los integrantes se muestran en la interfaz y se imprimen en consola al abrir y al cerrar.
 
 ## Persistencia (java.io)
 Al cerrar se guardan `empleados_paqueteria.txt`, `clientes_paqueteria.txt`, `guias_envio.txt` y `movimientos_paqueteria.txt` en la carpeta `datos/`, y se leen al abrir.

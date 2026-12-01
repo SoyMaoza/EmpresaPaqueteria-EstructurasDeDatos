@@ -33,6 +33,12 @@ public abstract class MovimientoPaqueteria implements Comparable<MovimientoPaque
         return fechaHora + " | #" + idMovimiento + " " + getTipo() + " | guia " + numeroGuiaOrigen + " | $" + String.format("%.2f", monto);
     }
 
+    @Override
+    public boolean equals(Object o) { return o instanceof MovimientoPaqueteria && ((MovimientoPaqueteria) o).idMovimiento == idMovimiento; }
+
+    @Override
+    public int hashCode() { return idMovimiento; }
+
     public String aLinea() {
         return getTipo() + "|" + idMovimiento + "|" + fechaHora + "|" + monto + "|" + numeroGuiaOrigen + "|" + estadoAnterior;
     }

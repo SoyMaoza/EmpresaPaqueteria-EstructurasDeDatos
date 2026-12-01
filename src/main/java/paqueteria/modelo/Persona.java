@@ -17,5 +17,8 @@ public class Persona {
     public void setTelefono(String t) { telefono = t; }
     public void setCorreo(String c) { correo = c; }
 
+    @Override
+    public String toString() { return nombreCompleto() + " | " + telefono + " | " + correo; }
+
     public String nombreCompleto() { return nombre + " " + apellidos; }
 }

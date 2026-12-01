@@ -27,6 +27,12 @@ public class Empleado extends Persona implements Comparable<Empleado> {
         return rfc + " | " + nombreCompleto() + " | " + puesto + " | " + sucursalORuta + " | $" + String.format("%.2f", salario);
     }
 
+    @Override
+    public boolean equals(Object o) { return o instanceof Empleado && ((Empleado) o).rfc.equals(rfc); }
+
+    @Override
+    public int hashCode() { return rfc.hashCode(); }
+
     public String aLinea() {
         return nombre + "|" + apellidos + "|" + telefono + "|" + correo + "|" + rfc + "|" + puesto + "|" + sucursalORuta + "|" + salario;
     }

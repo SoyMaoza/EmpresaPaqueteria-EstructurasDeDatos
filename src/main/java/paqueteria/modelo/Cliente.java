@@ -31,6 +31,12 @@ public class Cliente extends Persona implements Comparable<Cliente> {
     @Override
     public String toString() { return curp + " | " + nombreCompleto() + " | " + tipoCliente; }
 
+    @Override
+    public boolean equals(Object o) { return o instanceof Cliente && ((Cliente) o).curp.equals(curp); }
+
+    @Override
+    public int hashCode() { return curp.hashCode(); }
+
     public String aLinea() {
         return nombre + "|" + apellidos + "|" + telefono + "|" + correo + "|" + curp + "|" + tipoCliente + "|" + direccionFrecuente + "|" + fechaRegistro;
     }
